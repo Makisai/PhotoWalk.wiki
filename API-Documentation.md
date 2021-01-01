@@ -1,7 +1,7 @@
-# Table of Contents
-* Setup
-* Route Overview
- 
+# Setup
+
+
+# Route Overview
  1. [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
  2. [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
  3. [Photowalk Overview](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-overview)
@@ -9,11 +9,6 @@
  5. [My Photos](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-photos)
  6. [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
  7. [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellung)
-
-
-## Setup
-
-## Route Overview
 
 ### Landing
 
