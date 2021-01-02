@@ -154,12 +154,51 @@
 
 # Start
 
+## Letzter Photowalk
+
 # Photowalk Overview
+
+## Alle Photowalks
+
+## Bearbeitete Photowalks
 
 # Photowalk Detail
 
+## Ein Photowalk Details
+
+## Alle Photos zum Photowalk
+
+## Photo hochladen
+
+## Photo löschen
+
 # My Photos
+
+## Alle Photos zum User
+
+## Photo löschen
 
 # My Friends
 
+## Alle Freundschaften zum User
+
+## User mit Username finden
+
+## Freundschaft hinzufügen
+
+## Freundschaft akzeptieren
+
+## Freundschaft löschen
+
 # Einstellungen
+
+## User Daten zum User
+
+## Username ändern
+
+## Profilbild ändern
+
+## Password ändern
+
+## User löschen
+
