@@ -2,13 +2,35 @@
 
 
 # Route Overview
- 1. [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
- 2. [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
- 3. [Photowalk Overview](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-overview)
- 4. [Photowalk Detail](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-detail)
- 5. [My Photos](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-photos)
- 6. [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
- 7. [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellungen)
+* [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
+  * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
+  * [Login (Local)](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login-lokal)
+  * [Logout](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#logout)
+* [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
+  * [Letzer Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#letzter-photowalk)
+* [Photowalk Overview](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-overview)
+  * [Alle Photowalks](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photowalks)
+  * [Bearbeitete Photowalks](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#bearbeitete-photowalks) 
+* [Photowalk Detail](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-detail)
+  * [Photowalk Detail lesen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-details-lesen)
+  * [Alle Photos zum Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-photowalk)
+  * [Photo hochladen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-hochladen)
+  * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-loeschen)
+* [My Photos](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-photos)
+  * [Alle Photos zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-user)
+  * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-loeschen)
+* [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
+  * [Alle Freundschaften zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-freundschaften-zum-user)
+  * [User mit Username finden](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-mit-username-finden)
+  * [Freundschaft hinzufügen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#freundschaft-hinzufügen)
+  * [Freundschaft akzeptieren](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#freundschaft-akzeptieren)
+  * [Freundschaft löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#freundschaft-loeschen)
+* [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellungen)
+  * [User Daten zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-daten-zum-user)
+  * [Username ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#username-aendern)
+  * [Profilbild ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#profilbild-aendern)
+  * [Password ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#password-aendern)
+  * [User löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-loeschen)
 
 # Landing
 
@@ -164,7 +186,7 @@
 
 # Photowalk Detail
 
-## Ein Photowalk Details
+## Photowalk Details lesen
 
 ## Alle Photos zum Photowalk
 
