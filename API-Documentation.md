@@ -10,16 +10,156 @@
  6. [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
  7. [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellung)
 
-## Landing
+# Landing
 
-## Start
+##   Registrierung
 
-## Photowalk Overview
+* **URL**
 
-## Photowalk Detail
+  api/users/register
 
-## My Photos
+* **Method:**
 
-## My Friends
+  `POST`
+  
+*  **URL Params**
 
-## Einstellungen
+   None
+
+* **Body/Data Params**
+
+     **Required:**
+ 
+   `username=[String]`
+
+   `email=[String]`
+
+   `password=[String]`
+
+   `password2=[String]`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ message: "User erfolgreich registriert" }`
+ 
+* **Error Response:**
+
+  * **Code:** 400 <br />
+    **Content:** `{ error : "Password muss mindestens 8 Zeichen haben" }`
+
+    **Content:** `{ error : "Passwörter stimmen nicht überein" }`
+
+* **Sample Call:**
+
+ ```javascript
+    $.ajax({
+      url: "/users/1",
+      dataType: "json",
+      type : "GET",
+      success : function(r) {
+        console.log(r);
+      }
+    });
+  ```
+
+##   Login (Lokal)
+
+* **URL**
+
+  api/users/login
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   None
+
+* **Body/Data Params**
+
+     **Required:**
+
+   `email=[String]`
+
+   `password=[String]`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ message: "User erfolgreich eingeloggt" }`
+ 
+* **Error Response:**
+
+  * **Code:** 401 <br />
+    **Content:** `{ error : "E-Mail oder Password nicht korrekt" }`
+
+* **Sample Call:**
+
+ ```javascript
+    $.ajax({
+      url: "/users/1",
+      dataType: "json",
+      type : "GET",
+      success : function(r) {
+        console.log(r);
+      }
+    });
+  ```
+
+##   Login (Google)
+
+##   Login (Facebook)
+
+##   Logout
+
+* **URL**
+
+  api/users/logout
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+   None
+
+* **Body/Data Params**
+
+     **Required:**
+ 
+   `token=[String]`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ message: "User erfolgreich ausgeloggt" }`
+ 
+* **Error Response:**
+
+* **Sample Call:**
+
+ ```javascript
+    $.ajax({
+      url: "/users/1",
+      dataType: "json",
+      type : "GET",
+      success : function(r) {
+        console.log(r);
+      }
+    });
+  ```
+
+# Start
+
+# Photowalk Overview
+
+# Photowalk Detail
+
+# My Photos
+
+# My Friends
+
+# Einstellungen
