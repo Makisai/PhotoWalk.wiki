@@ -10,16 +10,16 @@
  6. [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
  7. [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellung)
 
-### Landing
+## Landing
 
-### Start
+## Start
 
-### Photowalk Overview
+## Photowalk Overview
 
-### Photowalk Detail
+## Photowalk Detail
 
-### My Photos
+## My Photos
 
-### My Friends
+## My Friends
 
-### Einstellungen
+## Einstellungen
