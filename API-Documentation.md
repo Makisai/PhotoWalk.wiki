@@ -1,10 +1,12 @@
 # Setup
 
+> **URL**
+
 
 # Route Overview
 * [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
   * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
-  * [Login (Local)](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login-lokal)
+  * [Login (Lokal)](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login-lokal)
   * [Logout](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#logout)
 * [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
   * [Letzer Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#letzter-photowalk)
@@ -34,101 +36,56 @@
 
 # Landing
 
-##   Registrierung
+##   Registrierung  
 
-* **URL**
-
-  api/users/register
-
-* **Method:**
-
-  `POST`
-  
-*  **URL Params**
-
-   None
-
-* **Body/Data Params**
-
-     **Required:**
- 
-   `username=[String]`
-
-   `email=[String]`
-
-   `password=[String]`
-
-   `password2=[String]`
-
-* **Success Response:**
-
-  * **Code:** 200 <br />
-    **Content:** `{ message: "User erfolgreich registriert" }`
- 
-* **Error Response:**
-
-  * **Code:** 400 <br />
-    **Content:** `{ error : "Password muss mindestens 8 Zeichen haben" }`
-
-    **Content:** `{ error : "Passwörter stimmen nicht überein" }`
-
-* **Sample Call:**
+> **Sample Call** :
 
  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
+    POST {url}/api/users/register
+
+    {"username":"michelle99",
+     "email":"michelle99@email.de",
+     "password":"supergeheim",
+     "password2":"supergeheim"
+}
   ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "User erfolgreich registriert"}
+ 
+> **Error Code:** : `400`
+
+> **Error Response** : 
+
+    {message: "Password muss mindestens 8 Zeichen haben"}
+
 
 ##   Login (Lokal)
 
-* **URL**
-
-  api/users/login
-
-* **Method:**
-
-  `POST`
-  
-*  **URL Params**
-
-   None
-
-* **Body/Data Params**
-
-     **Required:**
-
-   `email=[String]`
-
-   `password=[String]`
-
-* **Success Response:**
-
-  * **Code:** 200 <br />
-    **Content:** `{ message: "User erfolgreich eingeloggt" }`
- 
-* **Error Response:**
-
-  * **Code:** 401 <br />
-    **Content:** `{ error : "E-Mail oder Password nicht korrekt" }`
-
-* **Sample Call:**
+> **Sample Call** :
 
  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
+    POST {url}/api/users/login
+
+    {"email":"michelle99@email.de",
+     "password":"supergeheim"
+}
   ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "User erfolgreich eingeloggt"}
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "E-Mail oder Password nicht korrekt"}
 
 ##   Login (Google)
 
@@ -136,43 +93,20 @@
 
 ##   Logout
 
-* **URL**
-
-  api/users/logout
-
-* **Method:**
-
-  `POST`
-  
-*  **URL Params**
-
-   None
-
-* **Body/Data Params**
-
-     **Required:**
- 
-   `token=[String]`
-
-* **Success Response:**
-
-  * **Code:** 200 <br />
-    **Content:** `{ message: "User erfolgreich ausgeloggt" }`
- 
-* **Error Response:**
-
-* **Sample Call:**
+> **Sample Call** :
 
  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
+    POST {url}/api/users/logout
+
+    {"token":"xxxx-xxxx-xxxx-xxxx"
+}
   ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "User erfolgreich ausgeloggt"}
 
 # Start
 
