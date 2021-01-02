@@ -1,8 +1,3 @@
-# Setup
-
-> **URL**
-
-
 # Route Overview
 * [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
   * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
@@ -115,6 +110,31 @@
 # Photowalk Overview
 
 ## Alle Photowalks
+
+> **Sample Call** :
+
+ ```javascript
+    GET {url}/api/photowalk
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+      "id":"1",
+      "name":"Photowalk 1",
+      "length":"3.5",
+      "region":"Hafencity",
+      "route":"route/link"
+      
+    }
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## Bearbeitete Photowalks
 
