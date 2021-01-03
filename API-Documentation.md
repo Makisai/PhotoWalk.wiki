@@ -316,19 +316,9 @@ GET {url}/api/friendships/1
 
 > **Sucess Response** : 
 
-    {message: "Photo erfolgreich gelöscht"}
+    {}
  
-> **Error Code:** : `404`
 
-> **Error Response** : 
-
-    {message: "Photo mit id=${id} wurde nicht gefunden!"}
-
-> **Error Code:** : `401`
-
-> **Error Response** : 
-
-    {message: "Unauthorized"}
 
 ## User mit Username finden
 
