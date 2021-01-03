@@ -126,18 +126,18 @@ POST {url}/api/users/logout
 
     [
         {
-        "id":"1",
-        "name":"Photowalk 1",
-        "length":"3.5",
-        "region":"Hafencity",
-        "route":"route1/link"   
+           "id":"1",
+           "name":"Photowalk 1",
+           "length":"3.5",
+           "region":"Hafencity",
+           "route":"route1/link"   
         },
         {
-        "id":"2",
-        "name":"Photowalk 2",
-        "length":"2.7",
-        "region":"Innenstadt",
-        "route":"route2/link"   
+           "id":"2",
+           "name":"Photowalk 2",
+           "length":"2.7",
+           "region":"Innenstadt",
+           "route":"route2/link"   
         } 
     ]
 
@@ -156,7 +156,7 @@ POST {url}/api/users/logout
 > **Sample Call** :
 
  ```javascript
-//GET {url}/api/photowalks/:id
+//GET {url}/api/photowalks/:PhotowalkId
 GET {url}/api/photowalks/2
   ```
  
@@ -205,15 +205,130 @@ GET {url}/api/photowalks/2
 
 ## Photo löschen
 
+> **Sample Call** :
+
+ ```javascript
+//DELETE {url}/api/photos/:PhotoId
+DELETE {url}/api/photos/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photo erfolgreich gelöscht"}
+ 
+> **Error Code:** : `404`
+
+> **Error Response** : 
+
+    {message: "Photo mit id=${id} wurde nicht gefunden!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 # My Photos
 
 ## Alle Photos zum User
 
+> **Sample Call** :
+
+ ```javascript
+//GET{url}/api/photos/user/UserId
+GET {url}/api/photos/user/3
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    [
+      {
+        "id": 3,
+        "photo_link": "link/photo2",
+        "challengeId": 1,
+        "userId": 2,
+        "likeCount": "2"
+      },
+      {
+        "id": 6,
+        "photo_link": "link/photo5",
+        "challengeId": 1,
+        "userId": 2,
+        "likeCount": "0"
+      }
+    ]
+ 
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Fehler beim Auslesen der Photos mit Userid = 3"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 ## Photo löschen
+
+> **Sample Call** :
+
+ ```javascript
+//DELETE {url}/api/photos/:PhotoId
+DELETE {url}/api/photos/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photo erfolgreich gelöscht"}
+ 
+> **Error Code:** : `404`
+
+> **Error Response** : 
+
+    {message: "Photo mit id=${id} wurde nicht gefunden!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 # My Friends
 
 ## Alle Freundschaften zum User
+
+> **Sample Call** :
+
+ ```javascript
+//GET {url}/api/friendships/:UserId
+GET {url}/api/friendships/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photo erfolgreich gelöscht"}
+ 
+> **Error Code:** : `404`
+
+> **Error Response** : 
+
+    {message: "Photo mit id=${id} wurde nicht gefunden!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## User mit Username finden
 
