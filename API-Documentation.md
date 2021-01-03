@@ -124,22 +124,22 @@ POST {url}/api/users/logout
 
 > **Sucess Response** : 
 
-[
-    {
-    "id":"1",
-    "name":"Photowalk 1",
-    "length":"3.5",
-    "region":"Hafencity",
-    "route":"route1/link"   
-    },
-    {
-    "id":"2",
-    "name":"Photowalk 2",
-    "length":"2.7",
-    "region":"Innenstadt",
-    "route":"route2/link"   
-    } 
-]
+    [
+        {
+        "id":"1",
+        "name":"Photowalk 1",
+        "length":"3.5",
+        "region":"Hafencity",
+        "route":"route1/link"   
+        },
+        {
+        "id":"2",
+        "name":"Photowalk 2",
+        "length":"2.7",
+        "region":"Innenstadt",
+        "route":"route2/link"   
+        } 
+    ]
 
 > **Error Code:** : `401`
 
