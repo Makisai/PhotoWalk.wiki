@@ -124,15 +124,23 @@ POST {url}/api/users/logout
 
 > **Sucess Response** : 
 
+[
     {
-      "id":"1",
-      "name":"Photowalk 1",
-      "length":"3.5",
-      "region":"Hafencity",
-      "route":"route/link"
-      
-    }
- 
+    "id":"1",
+    "name":"Photowalk 1",
+    "length":"3.5",
+    "region":"Hafencity",
+    "route":"route1/link"   
+    },
+    {
+    "id":"2",
+    "name":"Photowalk 2",
+    "length":"2.7",
+    "region":"Innenstadt",
+    "route":"route2/link"   
+    } 
+]
+
 > **Error Code:** : `401`
 
 > **Error Response** : 
@@ -144,6 +152,52 @@ POST {url}/api/users/logout
 # Photowalk Detail
 
 ## Photowalk Details lesen
+
+> **Sample Call** :
+
+ ```javascript
+//GET {url}/api/photowalks/:id
+GET {url}/api/photowalks/2
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+      "id":"1",
+      "name":"Photowalk 1",
+      "length":"3.5",
+      "region":"Hafencity",
+      "route":"route/link",
+      "description":"Lorem ipsum dolor sit amat.",
+      "challenges": 
+       [
+           {
+                "id": 1,
+                "description": "Challenge 1 Description",
+                "photowalkId": 1
+            },
+            {
+                "id": 2,
+                "description": "Challenge 2 Description",
+                "photowalkId": 1
+            }
+       ]
+      
+    }
+ 
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Fehler beim Auslesen des Photowalks mit id = 1"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## Alle Photos zum Photowalk
 
