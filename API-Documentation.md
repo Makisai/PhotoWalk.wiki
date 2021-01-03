@@ -36,9 +36,10 @@
 > **Sample Call** :
 
  ```javascript
-    POST {url}/api/users/register
+POST {url}/api/users/register
 
-    {"username":"michelle99",
+{
+     "username":"michelle99",
      "email":"michelle99@email.de",
      "password":"supergeheim",
      "password2":"supergeheim"
@@ -63,9 +64,10 @@
 > **Sample Call** :
 
  ```javascript
-    POST {url}/api/users/login
+POST {url}/api/users/login
 
-    {"email":"michelle99@email.de",
+{
+     "email":"michelle99@email.de",
      "password":"supergeheim"
 }
   ```
@@ -91,9 +93,10 @@
 > **Sample Call** :
 
  ```javascript
-    POST {url}/api/users/logout
+POST {url}/api/users/logout
 
-    {"token":"xxxx-xxxx-xxxx-xxxx"
+{
+    "token":"xxxx-xxxx-xxxx-xxxx"
 }
   ```
  
