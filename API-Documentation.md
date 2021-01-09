@@ -117,7 +117,7 @@ POST {url}/api/users/logout
 > **Sample Call** :
 
  ```javascript
-    GET {url}/api/photowalk
+    GET {url}/api/photowalks
   ```
  
 > **Success Code** : `200`
