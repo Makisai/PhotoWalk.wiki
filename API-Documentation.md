@@ -203,6 +203,36 @@ GET {url}/api/photowalks/2
 
 ## Photo hochladen
 
+> **Sample Call** :
+
+ ```javascript
+//POST {url}/api/photos/
+ {
+    "photo_link": "examplefile.png",
+     "challengeId": "1",
+     "userId": "UserToken"
+}
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photo erfolgreich hochgeladen"}
+ 
+> **Error Code:** : `400`
+
+> **Error Response** : 
+
+    {message: "content cannot be empty!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+
 ## Photo löschen
 
 > **Sample Call** :
