@@ -366,6 +366,35 @@ GET {url}/api/friendships/1
 
 ## Profilbild ändern
 
+> **Sample Call** :
+
+ ```javascript
+//PATCH {url}/api/user/:userid/settings
+ {
+    "photo_link": "examplefile.png",
+     "userId": "UserToken"
+}
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Profilbild erfolgreich erneuert"}
+ 
+> **Error Code:** : `400`
+
+> **Error Response** : 
+
+    {message: "content cannot be empty!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+
 ## Password ändern
 
 ## User löschen
