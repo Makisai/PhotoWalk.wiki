@@ -411,7 +411,6 @@ DELETE {url}/api/photos/1
 > **Sample Call** :
 
  ```javascript
-//GET {url}/api/friendships
 GET {url}/api/friendships
   ```
  
@@ -419,7 +418,15 @@ GET {url}/api/friendships
 
 > **Sucess Response** : 
 
-    {}
+    [
+       {
+            "id": 1,
+            "accepted": false,
+            "first_move": 2,
+            "user1_id": 1,
+            "user2_id": 2
+        }
+    ]
  
 > **Error Code:** : `401`
 
@@ -498,13 +505,101 @@ POST {url}/api/friendships
 
 ## Freundschaft akzeptieren
 
+> **Sample Call** :
+
+ ```javascript
+//PUT {url}/api/friendships/:friendshipId
+PUT {url}/api/friendships/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        "message": "Freundschaft erfolgreich akzeptiert."
+    }
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+
 ## Freundschaft löschen
+
+> **Sample Call** :
+
+ ```javascript
+//DELETE {url}/api/friendships/:friendshipId
+DELETE {url}/api/friendships/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        "message": "Freundschaft wurde erfolgreich gelöscht!"
+    }
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 # Einstellungen
 
 ## User Daten zum User
 
+> **Sample Call** :
+
+ ```javascript
+GET {url}/api/users/info
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        "username": "mike",
+        "email": "mike99@email.de",
+        "profile_picture": "Link zum DefaultBild"
+    }
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 ## Username ändern
+
+> **Sample Call** :
+
+ ```javascript
+PUT {url}/api/users/updateUsername
+{
+    "newUsername":"mike97"
+}
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        message: "Username erfolgreich erneuert."
+    }
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## Profilbild ändern
 
