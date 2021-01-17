@@ -634,5 +634,61 @@ PUT {url}/api/users/updateUsername
 
 ## Password ändern
 
+> **Sample Call** :
+
+ ```javascript
+PUT {url}/api/users/updatePassword
+{
+    "oldPassword":"supergeheim",
+    "newPassword":"superdupergeheim"
+}
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        message: "Password erfolgreich erneuert."
+    }
+ 
+> **Error Code:** : `400`
+
+> **Error Response** : 
+
+    {
+        "message": "Current password is incorrect"
+    }
+
+    {
+        "message": "Password has to have at least 8 characters"
+    }
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 ## User löschen
+
+> **Sample Call** :
+
+ ```javascript
+DELETE {url}/api/users/deleteUser
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+        message: "User erfolgreich gelöscht"
+    }
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
