@@ -110,6 +110,37 @@ POST {url}/api/users/logout
 
 ## Letzter Photowalk
 
+> **Sample Call** :
+
+ ```javascript
+GET {url}/api/photowalks/last
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {
+       "id": 1,
+       "name": "Photowalk 1",
+       "length": 2.7,
+       "region": "Wandsbek",
+       "route": "Link zur Route",
+       "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet."
+    }
+
+ODER
+
+    {
+        "No edited photowalks"
+    }
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 # Photowalk Overview
 
 ## Alle Photowalks
@@ -125,20 +156,34 @@ POST {url}/api/users/logout
 > **Sucess Response** : 
 
     [
+      [
         {
-           "id":"1",
-           "name":"Photowalk 1",
-           "length":"3.5",
-           "region":"Hafencity",
-           "route":"route1/link"   
+            "id": 1,
+            "name": "Photowalk 1",
+            "length": 2.7,
+            "region": "Wandsbek",
+            "route": "Link zur Route"
         },
         {
-           "id":"2",
-           "name":"Photowalk 2",
-           "length":"2.7",
-           "region":"Innenstadt",
-           "route":"route2/link"   
-        } 
+            "id": 2,
+            "name": "Photowalk 2",
+            "length": 3.5,
+            "region": "Hamburg Mitte",
+            "route": "Link zur Route 2"
+        },
+        {
+            "id": 3,
+            "name": "Photowalk 3",
+            "length": 5,
+            "region": "Hafencity",
+            "route": "Link zur Route 3"
+        }
+      ],
+      [
+        {
+            "photowalkId": 1
+        }
+      ]
     ]
 
 > **Error Code:** : `401`
@@ -146,8 +191,6 @@ POST {url}/api/users/logout
 > **Error Response** : 
 
     {message: "Unauthorized"}
-
-## Bearbeitete Photowalks
 
 # Photowalk Detail
 
@@ -165,26 +208,24 @@ GET {url}/api/photowalks/2
 > **Sucess Response** : 
 
     {
-      "id":"1",
-      "name":"Photowalk 1",
-      "length":"3.5",
-      "region":"Hafencity",
-      "route":"route/link",
-      "description":"Lorem ipsum dolor sit amat.",
-      "challenges": 
-       [
-           {
-                "id": 1,
-                "description": "Challenge 1 Description",
-                "photowalkId": 1
+        "id": 2,
+        "name": "Photowalk 2",
+        "length": 3.5,
+        "region": "Hamburg Mitte",
+        "route": "Link zur Route 2",
+        "description": "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet,",
+        "challenges": [
+            {
+                "id": 3,
+                "description": "Challenge 3 Description",
+                "photowalkId": 2
             },
             {
-                "id": 2,
-                "description": "Challenge 2 Description",
-                "photowalkId": 1
+                "id": 4,
+                "description": "Challenge 4 Description",
+                "photowalkId": 2
             }
-       ]
-      
+        ]
     }
  
 > **Error Code:** : `500`
@@ -201,6 +242,39 @@ GET {url}/api/photowalks/2
 
 ## Alle Photos zum Photowalk
 
+> **Sample Call** :
+
+ ```javascript
+//GET {url}/api/photos/photowalk/:PhotowalkId
+GET {url}/api/photos/photowalk/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    [
+        {
+            "id": 2,
+            "photo_link": "app\\uploads\\1610808831721wallpaper.jpg",
+            "challengeId": 1,
+            "userId": 1,
+            "likeCount": "0"
+        }
+    ]
+ 
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Fehler beim Auslesen der Photos zum Photowalk mit id = 1"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 ## Photo hochladen
 
 > **Sample Call** :
@@ -209,12 +283,11 @@ GET {url}/api/photowalks/2
 //POST {url}/api/photos/
  {
     "photo_link": "examplefile.png",
-     "challengeId": "1",
-     "userId": "UserToken"
+    "challengeId": "1"
 }
   ```
  
-> **Success Code** : `200`
+> **Success Code** : `201`
 
 > **Sucess Response** : 
 
@@ -267,8 +340,8 @@ DELETE {url}/api/photos/1
 > **Sample Call** :
 
  ```javascript
-//GET{url}/api/photos/user/UserId
-GET {url}/api/photos/user/3
+//GET{url}/api/photos/user
+GET {url}/api/photos/user
   ```
  
 > **Success Code** : `200`
@@ -276,27 +349,27 @@ GET {url}/api/photos/user/3
 > **Sucess Response** : 
 
     [
-      {
-        "id": 3,
-        "photo_link": "link/photo2",
-        "challengeId": 1,
-        "userId": 2,
-        "likeCount": "2"
-      },
-      {
-        "id": 6,
-        "photo_link": "link/photo5",
-        "challengeId": 1,
-        "userId": 2,
-        "likeCount": "0"
-      }
+        {
+            "id": 2,
+            "photo_link": "app\\uploads\\1610808831721wallpaper.jpg",
+            "challengeId": 1,
+            "userId": 1,
+            "likeCount": "0"
+        },
+        {
+            "id": 5,
+            "photo_link": "app\\uploads\\1610880480730Aromastoffe.JPG",
+            "challengeId": 3,
+            "userId": 1,
+            "likeCount": "0"
+        }
     ]
  
 > **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Fehler beim Auslesen der Photos mit Userid = 3"}
+    {message: "Fehler beim Auslesen der Photos des Users"}
 
 > **Error Code:** : `401`
 
@@ -338,8 +411,8 @@ DELETE {url}/api/photos/1
 > **Sample Call** :
 
  ```javascript
-//GET {url}/api/friendships/:UserId
-GET {url}/api/friendships/1
+//GET {url}/api/friendships
+GET {url}/api/friendships
   ```
  
 > **Success Code** : `200`
@@ -348,9 +421,37 @@ GET {url}/api/friendships/1
 
     {}
  
+> **Error Code:** : `401`
 
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## User mit Username finden
+
+> **Sample Call** :
+
+ ```javascript
+//GET {url}/api/users/search/:username
+GET {url}/api/users/search/michelle
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    [
+        {
+            "username": "michelle",
+            "profile_picture": "app\\profilePics\\161080472003750-Beautiful-and-Minimalist-Presentation-Backgrounds-02.jpg"
+        }
+    ]
+ 
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
 
 ## Freundschaft hinzufügen
 
