@@ -455,6 +455,47 @@ GET {url}/api/users/search/michelle
 
 ## Freundschaft hinzufügen
 
+> **Sample Call** :
+
+ ```javascript
+
+POST {url}/api/friendships
+
+{
+    "userId":"1"
+}
+  ```
+ 
+> **Success Code** : `201`
+
+> **Sucess Response** : 
+
+    {
+        "message": "Freundschaft erfolgreich erstellt"
+    }
+
+> **Error Code:** : `400`
+
+> **Error Response** : 
+
+    {
+        message: "Freundschaft existiert bereits!"
+    }
+
+    {
+        "message": "Ids müssen unterschiedlich sein!"
+    }
+
+    {
+        "message": "Content can not be empty!"
+    }
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
 ## Freundschaft akzeptieren
 
 ## Freundschaft löschen
