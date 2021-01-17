@@ -13,6 +13,8 @@
   * [Alle Photos zum Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-photowalk)
   * [Photo hochladen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-hochladen)
   * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-löschen)
+  * [Photo liken](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-liken)
+  * [Like löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#like-löschen)
 * [My Photos](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-photos)
   * [Alle Photos zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-user)
   * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-löschen)
@@ -326,6 +328,48 @@ DELETE {url}/api/photos/1
 > **Error Response** : 
 
     {message: "Photo mit id=${id} wurde nicht gefunden!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+## Photo liken
+
+> **Sample Call** :
+
+ ```javascript
+//POST {url}/api/likes/:photoId
+POST {url}/api/likes/2
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photo erfolgreich geliked!"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+## Like löschen
+
+> **Sample Call** :
+
+ ```javascript
+//DELETE {url}/api/likes/:photoId
+DELETE {url}/api/likes/2
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Like erfolgreich gelöscht!"}
 
 > **Error Code:** : `401`
 
