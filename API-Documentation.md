@@ -509,12 +509,8 @@ GET {url}/api/users/search/michelle
 > **Sample Call** :
 
  ```javascript
-
-POST {url}/api/friendships
-
-{
-    "userId":"1"
-}
+//POST {url}/api/friendships/:friendId
+POST {url}/api/friendships/1
   ```
  
 > **Success Code** : `201`
@@ -552,7 +548,7 @@ POST {url}/api/friendships
 > **Sample Call** :
 
  ```javascript
-//PUT {url}/api/friendships/:friendshipId
+//PUT {url}/api/friendships/:friendId
 PUT {url}/api/friendships/1
   ```
  
@@ -576,7 +572,7 @@ PUT {url}/api/friendships/1
 > **Sample Call** :
 
  ```javascript
-//DELETE {url}/api/friendships/:friendshipId
+//DELETE {url}/api/friendships/:friendId
 DELETE {url}/api/friendships/1
   ```
  
