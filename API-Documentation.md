@@ -48,7 +48,7 @@ POST {url}/api/users/register
 }
   ```
  
-> **Success Code** : `200`
+> **Success Code** : `201`
 
 > **Sucess Response** : 
 
@@ -58,7 +58,17 @@ POST {url}/api/users/register
 
 > **Error Response** : 
 
-    {message: "Password muss mindestens 8 Zeichen haben"}
+    {message: "Username is already used"}
+> **Error Code:** : `409`
+
+> **Error Response** : 
+
+    {message: "Email is already used"}
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Please fill out all fields"}
 
 
 ##   Login (Lokal)
@@ -84,7 +94,7 @@ POST {url}/api/users/login
 
 > **Error Response** : 
 
-    {message: "E-Mail oder Password nicht korrekt"}
+    {message: "password or email incorrect"}
 
 ##   Login (Google)
 
@@ -106,7 +116,7 @@ POST {url}/api/users/logout
 
 > **Sucess Response** : 
 
-    {message: "User erfolgreich ausgeloggt"}
+    {message: "you're logged out"}
 
 # Start
 
@@ -621,7 +631,7 @@ GET {url}/api/users/info
 > **Sample Call** :
 
  ```javascript
-PUT {url}/api/users/updateUsername
+PATCH {url}/api/users/updateUsername
 {
     "newUsername":"mike97"
 }
@@ -635,18 +645,31 @@ PUT {url}/api/users/updateUsername
         message: "Username erfolgreich erneuert."
     }
  
-> **Error Code:** : `401`
+> **Error Code:** : `404`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Kein Username gegeben!"}
+
+> **Error Code:** : `409`
+
+> **Error Response** : 
+
+    {message: "Username bereits vergeben."}
+
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Some error occurred while updating."}
+
 
 ## Profilbild ändern
 
 > **Sample Call** :
 
  ```javascript
-//PATCH {url}/api/user/:userid/settings
+//PATCH {url}/api/users/updateProfilePicture
  {
     "photo_link": "examplefile.png",
      "userId": "UserToken"
@@ -665,11 +688,11 @@ PUT {url}/api/users/updateUsername
 
     {message: "content cannot be empty!"}
 
-> **Error Code:** : `401`
+> **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Some error occurred while updating the ProfilePicture"}
 
 
 ## Password ändern
@@ -696,9 +719,6 @@ PUT {url}/api/users/updatePassword
 
 > **Error Response** : 
 
-    {
-        "message": "Current password is incorrect"
-    }
 
     {
         "message": "Password has to have at least 8 characters"
@@ -708,7 +728,13 @@ PUT {url}/api/users/updatePassword
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Current password is incorrect"}
+
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Some error occurred while updating."}
 
 ## User löschen
 
@@ -718,7 +744,7 @@ PUT {url}/api/users/updatePassword
 DELETE {url}/api/users/deleteUser
   ```
  
-> **Success Code** : `200`
+> **Success Code** : ``
 
 > **Sucess Response** : 
 
@@ -726,9 +752,9 @@ DELETE {url}/api/users/deleteUser
         message: "User erfolgreich gelöscht"
     }
 
-> **Error Code:** : `401`
+> **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Could not delete User"}
 
