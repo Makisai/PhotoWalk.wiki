@@ -31,6 +31,7 @@
   * [Password ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#password-ändern)
   * [User löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-löschen)
 
+
 # Landing
 
 ##   Registrierung  
@@ -311,11 +312,11 @@ GET {url}/api/photos/photowalk/1
 
     {message: "content cannot be empty!"}
 
-> **Error Code:** : `401`
+> **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Some error occurred while creating the Photo"}
 
 
 ## Photo löschen
@@ -339,11 +340,12 @@ DELETE {url}/api/photos/1
 
     {message: "Photo mit id=${id} wurde nicht gefunden!"}
 
-> **Error Code:** : `401`
+> **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+    {message: "Could not delete Photo with id= + id"}
+
 
 ## Photo liken
 
@@ -757,4 +759,22 @@ DELETE {url}/api/users/deleteUser
 > **Error Response** : 
 
     {message: "Could not delete User"}
+
+## Alle Photos von User löschen
+> **Sample Call** :
+
+ ```javascript
+//DELETE {url}/api/photos/deleteAllPhotos/
+  ```
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    {message: "Photos erfolgreich gelöscht"}
+ 
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Fehler beim Auslesen der Photos des Users"}
 
