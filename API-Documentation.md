@@ -1,5 +1,5 @@
 # Route Overview
-* [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
+* [Authentifizierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#authentifizierung)
   * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
   * [Login](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login)
   * [Logout](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#logout)
@@ -32,7 +32,7 @@
   * [User löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-löschen)
 
 
-# Landing
+# Authentifizierung
 
 ##   Registrierung  
 
