@@ -1,7 +1,7 @@
 # Route Overview
 * [Landing](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#landing)
   * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
-  * [Login (Lokal)](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login-lokal)
+  * [Login](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login)
   * [Logout](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#logout)
 * [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
   * [Letzer Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#letzter-photowalk)
@@ -44,8 +44,7 @@ POST {url}/api/users/register
 {
      "username":"michelle99",
      "email":"michelle99@email.de",
-     "password":"supergeheim",
-     "password2":"supergeheim"
+     "password":"supergeheim"
 }
   ```
  
@@ -72,7 +71,7 @@ POST {url}/api/users/register
     {message: "Please fill out all fields"}
 
 
-##   Login (Lokal)
+##   Login
 
 > **Sample Call** :
 
@@ -89,7 +88,12 @@ POST {url}/api/users/login
 
 > **Sucess Response** : 
 
-    {message: "User erfolgreich eingeloggt"}
+{
+    "username": "michelle99",
+    "email": "michelle99@email.de",
+    "profilePicture": "/profilePics/defaultProfile.png",
+    "token":"xxxx-xxxx-xxxx-xxxx"
+}
  
 > **Error Code:** : `401`
 
@@ -97,9 +101,6 @@ POST {url}/api/users/login
 
     {message: "password or email incorrect"}
 
-##   Login (Google)
-
-##   Login (Facebook)
 
 ##   Logout
 
@@ -107,10 +108,6 @@ POST {url}/api/users/login
 
  ```javascript
 POST {url}/api/users/logout
-
-{
-    "token":"xxxx-xxxx-xxxx-xxxx"
-}
   ```
  
 > **Success Code** : `200`
