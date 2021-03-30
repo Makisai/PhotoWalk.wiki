@@ -50,26 +50,29 @@ POST {url}/api/users/register
  
 > **Success Code** : `201`
 
-> **Sucess Response** : 
-
+> **Success Response** : 
+ ```javascript
     {message: "User erfolgreich registriert"}
- 
+  ```
+
 > **Error Code:** : `400`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Username is already used"}
+ ```
 > **Error Code:** : `409`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Email is already used"}
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Please fill out all fields"}
-
+ ```
 
 ##   Login
 
@@ -86,7 +89,7 @@ POST {url}/api/users/login
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
  ```javascript
 {
@@ -100,9 +103,9 @@ POST {url}/api/users/login
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "password or email incorrect"}
-
+ ```
 
 ##   Logout
 
@@ -114,11 +117,11 @@ POST {url}/api/users/logout
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
-
+> **Success Response** : 
+ ```javascript
     {message: "you're logged out"}
-
-# Start
+ ```
+# Startseite
 
 ## Letzter Photowalk
 
@@ -131,7 +134,7 @@ GET {url}/api/photowalks/last
 > **Success Code** : `200`
 
 > **Sucess Response** : 
-
+ ```javascript
     {
        "id": 1,
        "name": "Photowalk 1",
@@ -140,19 +143,24 @@ GET {url}/api/photowalks/last
        "route": "Link zur Route",
        "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet."
     }
+  ```
 
-ODER
 
-    {
-        "No edited photowalks"
-    }
-
-> **Error Code:** : `401`
+> **Error Code:** : `404`
 
 > **Error Response** : 
 
-    {message: "Unauthorized"}
+ ```javascript
+{
+    "No edited photowalks"
+}
+  ```
+> **Error Code:** : `401`
 
+> **Error Response** : 
+ ```javascript
+    {message: "Unauthorized"}
+  ```
 # Photowalk Overview
 
 ## Alle Photowalks
