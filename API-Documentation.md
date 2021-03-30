@@ -92,7 +92,8 @@ POST {url}/api/users/login
 {
      "username":"michelle99",
      "email":"michelle99@email.de",
-     "password":"supergeheim"
+     "profilePicture": "/profilePics/defaultProfile.png",
+     "token": "xxxx-xxxxx-xxxxx-xxxxx-xxxxxxxx"
 }
   ```
  
