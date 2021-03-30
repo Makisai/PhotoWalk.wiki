@@ -133,7 +133,7 @@ GET {url}/api/photowalks/last
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
  ```javascript
     {
        "id": 1,
@@ -174,8 +174,8 @@ GET {url}/api/photos/photowalk/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
-
+> **Success Response** : 
+ ```javascript
     [
         {
             "id": 2,
@@ -185,19 +185,19 @@ GET {url}/api/photos/photowalk/1
             "likeCount": "0"
         }
     ]
- 
+  ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Fehler beim Auslesen der Photos zum Photowalk mit id = 1"}
-
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
 
 
 # Photowalk Overview
@@ -212,10 +212,11 @@ GET {url}/api/photos/photowalk/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
+ ```javascript
     [
-      [
+      "photowalks": [
         {
             "id": 1,
             "name": "Photowalk 1",
@@ -238,19 +239,22 @@ GET {url}/api/photos/photowalk/1
             "route": "Link zur Route 3"
         }
       ],
-      [
-        {
-            "photowalkId": 1
-        }
+      "editedPhotowalks"[
+          1
       ]
     ]
+```
 
 > **Error Code:** : `401`
 
 > **Error Response** : 
 
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
+ 
+ 
+ 
 # Photowalk Detail
 
 ## Photowalk Details lesen
@@ -264,7 +268,7 @@ GET {url}/api/photowalks/2
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         "id": 2,
@@ -314,7 +318,7 @@ GET {url}/api/photowalks/2
  
 > **Success Code** : `201`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Photo erfolgreich hochgeladen"}
  
@@ -342,7 +346,7 @@ DELETE {url}/api/photos/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Photo erfolgreich gelöscht"}
  
@@ -370,7 +374,7 @@ POST {url}/api/likes/2
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Photo erfolgreich geliked!"}
 
@@ -391,7 +395,7 @@ DELETE {url}/api/likes/2
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Like erfolgreich gelöscht!"}
 
@@ -414,7 +418,7 @@ GET {url}/api/photos/user
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     [
         {
@@ -456,7 +460,7 @@ DELETE {url}/api/photos/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Photo erfolgreich gelöscht"}
  
@@ -484,7 +488,7 @@ GET {url}/api/friendships
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     [
        {
@@ -513,7 +517,7 @@ GET {url}/api/users/search/michelle
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     [
         {
@@ -539,7 +543,7 @@ POST {url}/api/friendships/1
  
 > **Success Code** : `201`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         "message": "Freundschaft erfolgreich erstellt"
@@ -578,7 +582,7 @@ PUT {url}/api/friendships/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         "message": "Freundschaft erfolgreich akzeptiert."
@@ -602,7 +606,7 @@ DELETE {url}/api/friendships/1
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         "message": "Freundschaft wurde erfolgreich gelöscht!"
@@ -626,7 +630,7 @@ GET {url}/api/users/info
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         "username": "mike",
@@ -653,7 +657,7 @@ PATCH {url}/api/users/updateUsername
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         message: "Username erfolgreich erneuert."
@@ -692,7 +696,7 @@ PATCH {url}/api/users/updateUsername
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Profilbild erfolgreich erneuert"}
  
@@ -723,7 +727,7 @@ PUT {url}/api/users/updatePassword
  
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         message: "Password erfolgreich erneuert."
@@ -760,7 +764,7 @@ DELETE {url}/api/users/deleteUser
  
 > **Success Code** : ``
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {
         message: "User erfolgreich gelöscht"
@@ -780,7 +784,7 @@ DELETE {url}/api/users/deleteUser
   ```
 > **Success Code** : `200`
 
-> **Sucess Response** : 
+> **Success Response** : 
 
     {message: "Photos erfolgreich gelöscht"}
  
