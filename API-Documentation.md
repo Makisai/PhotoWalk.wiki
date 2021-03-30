@@ -12,12 +12,11 @@
 * [Photowalk Detail](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-detail)
   * [Photowalk Detail lesen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-details-lesen)
   * [Photo hochladen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-hochladen)
-  * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-löschen)
   * [Photo liken](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-liken)
   * [Like löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#like-löschen)
 * [My Photos](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-photos)
   * [Alle Photos zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-user)
-  * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-löschen)
+  * [Alle Photos aller Freunde zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-aller-freunde-zum-user)
 * [My Friends](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#my-friends)
   * [Alle Freundschaften zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-freundschaften-zum-user)
   * [User mit Username finden](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-mit-username-finden)
@@ -25,11 +24,11 @@
   * [Freundschaft akzeptieren](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#freundschaft-akzeptieren)
   * [Freundschaft löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#freundschaft-löschen)
 * [Einstellung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#einstellungen)
-  * [User Daten zum User](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-daten-zum-user)
   * [Username ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#username-ändern)
   * [Profilbild ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#profilbild-ändern)
   * [Password ändern](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#password-ändern)
   * [User löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#user-löschen)
+  * [Alle Photos vom User löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-vom-user-löschen)
 
 
 # Authentifizierung
@@ -137,11 +136,10 @@ GET {url}/api/photowalks/last
  ```javascript
     {
        "id": 1,
-       "name": "Photowalk 1",
-       "length": 2.7,
-       "region": "Wandsbek",
-       "route": "Link zur Route",
-       "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet."
+       "name": "Kreise ziehen im Park",
+       "length": 180,
+       "region": "Hamburger Stadtpark",
+       "description": "Dieser PhotoWalk führt Dich einmal durch das grüne Herz von Hamburg. Der 1914 eröffnete Park ist für viele in Hamburg Lebende der beste Ort zum gemeinsamen Grillen oder ideal für einen Sonntagsspaziergang. Dieser PhotoWalk führt Dich an einigen der 23 Kunstwerke vorbei, die im Park zu finden sind. Kannst Du mit Hilfe der Statuen die Photochallenges bewältigen? Neben den Statuen wird Dir auf diesem Spaziergang auch eins von Hamburgs bekanntesten Gebäuden begegnen: Der 1930 zum Planetarium umgebaute Wasserturm. Dieser PhotoWalk beginnt und endet in sehr kurzer Laufreichweite zur Hamburger U-Bahn. Wir empfehlen aus Richtung der U-Bahn Saarlandstraße zu beginnen und den Spaziergang nahe der U-Bahn Borgweg abzuschließen."
     }
   ```
 
@@ -270,97 +268,98 @@ GET {url}/api/photowalks/2
 
 > **Success Response** : 
 
+ ```javascript
     {
-        "id": 2,
-        "name": "Photowalk 2",
-        "length": 3.5,
-        "region": "Hamburg Mitte",
-        "route": "Link zur Route 2",
-        "description": "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet,",
-        "challenges": [
-            {
-                "id": 3,
-                "description": "Challenge 3 Description",
-                "photowalkId": 2
-            },
-            {
-                "id": 4,
-                "description": "Challenge 4 Description",
-                "photowalkId": 2
-            }
-        ]
-    }
+		"id": 2,
+		"name": "Bei Wind und Wellen",
+		"length": 90,
+		"region": "Hafencity",
+		"description": "Die Hafencity ist Hamburgs neuester Stadtteil, trägt aber auch sehr viel Tradition und Geschichte mit sich. Auf diesem Walk kannst Du viele der Facetten erleben, die Hamburg unserer Meinung nach zu der schönsten Stadt im Norden machen: Die Nähe zum Wasser, der frische Wind, der einem auch bei Hamburger Schietwetter erfrischend um die Nase weht, das UNESCO-Welterbe die Speicherstadt und innovative, moderne Architektur mit viel Glas.Lass Dich von diesem PhotoWalk von den Elbbrücken zur Elbphilharmonie führen. Versuche doch mal einmal im Monat auf diesen Walk zu gehen und lasse Dich von der Entwicklung und Veränderung dieses Stadtteils überraschen. Vielleicht kannst Du ja mit Deinen Fotos die Entwicklung einer neuen Konstruktion festhalten. ",
+		"challenges": [
+			{
+				"id": 11,
+				"description": "Klarer Durchblick",
+				"lat": 53.53521336640151,
+				"lng": 10.024162351676146,
+				"photowalkId": 2
+			},
+			{
+				"id": 12,
+				"description": "Herausragend",
+				"lat": 53.53684950227621,
+				"lng": 10.017179843560202,
+				"photowalkId": 2
+			},
+			...
+		],
+		"waypoints": [
+			{
+				"id": 61,
+				"lat": 53.53521336640151,
+				"lng": 10.024162351676146,
+				"photowalkId": 2
+			},
+			{
+				"id": 62,
+				"lat": 53.53538689692047,
+				"lng": 10.023538075184806,
+				"photowalkId": 2
+			},
+			{
+				"id": 63,
+				"lat": 53.535104055808205,
+				"lng": 10.023295920352979,
+				"photowalkId": 2
+			},
+			...
+		]
+	}
+```
  
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
-    {message: "Fehler beim Auslesen des Photowalks mit id = 1"}
-
+ ```javascript
+    {message: "Fehler beim Auslesen des Photowalks mit id = 2"}
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
 
 ## Photo hochladen
 
 > **Sample Call** :
 
  ```javascript
-//POST {url}/api/photos/
- {
-    "photo_link": "examplefile.png",
-    "challengeId": "1"
-}
+POST {url}/api/photos
+
+	{
+		"photo_link": "examplefile.png",
+		"challengeId": "1"
+	}
   ```
  
 > **Success Code** : `201`
 
 > **Success Response** : 
-
+ ```javascript
     {message: "Photo erfolgreich hochgeladen"}
- 
+ ```
 > **Error Code:** : `400`
 
 > **Error Response** : 
-
-    {message: "content cannot be empty!"}
-
-> **Error Code:** : `500`
-
-> **Error Response** : 
-
-    {message: "Some error occurred while creating the Photo"}
-
-
-## Photo löschen
-
-> **Sample Call** :
-
  ```javascript
-//DELETE {url}/api/photos/:PhotoId
-DELETE {url}/api/photos/1
-  ```
- 
-> **Success Code** : `200`
-
-> **Success Response** : 
-
-    {message: "Photo erfolgreich gelöscht"}
- 
-> **Error Code:** : `404`
-
-> **Error Response** : 
-
-    {message: "Photo mit id=${id} wurde nicht gefunden!"}
-
+    {message: "content cannot be empty!"}
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
-    {message: "Could not delete Photo with id= + id"}
+ ```javascript
+    {message: "Some error occurred while creating the Photo"}
+ ```
 
 
 ## Photo liken
@@ -375,15 +374,15 @@ POST {url}/api/likes/2
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {message: "Photo erfolgreich geliked!"}
-
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
 ## Like löschen
 
 > **Sample Call** :
@@ -396,15 +395,17 @@ DELETE {url}/api/likes/2
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {message: "Like erfolgreich gelöscht!"}
-
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
+ 
+ 
 # My Photos
 
 ## Alle Photos zum User
@@ -412,70 +413,99 @@ DELETE {url}/api/likes/2
 > **Sample Call** :
 
  ```javascript
-//GET{url}/api/photos/user
-GET {url}/api/photos/user
+GET{url}/api/photos/user
   ```
  
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     [
         {
             "id": 2,
-            "photo_link": "app\\uploads\\1610808831721wallpaper.jpg",
-            "challengeId": 1,
+            "photo_link": "app\\uploads\\1610808831721acb.jpg",
+            "challengeId": 13,
             "userId": 1,
-            "likeCount": "0"
+            "likeCount": "2",
+	    "liked": 1,
+	    "challenge": {
+		"description": "Spiegel",
+		"photowalkId": 2
+	    }
         },
         {
             "id": 5,
-            "photo_link": "app\\uploads\\1610880480730Aromastoffe.JPG",
+            "photo_link": "app\\uploads\\1610880480730def.JPG",
             "challengeId": 3,
             "userId": 1,
-            "likeCount": "0"
+            "likeCount": "0",
+	    "liked": null,
+	    "challenge": {
+		"description": "Lächeln und gemeinsam winken",
+		"photowalkId": 1
+	    }
         }
     ]
+ ```
  
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Fehler beim Auslesen der Photos des Users"}
-
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
-## Photo löschen
-
-> **Sample Call** :
+ ```
+ 
+ 
+ ## Alle Photos aller Freunde zum User
+ 
+ > **Sample Call** :
 
  ```javascript
-//DELETE {url}/api/photos/:PhotoId
-DELETE {url}/api/photos/1
+GET{url}/api/photos/friends
   ```
  
 > **Success Code** : `200`
 
 > **Success Response** : 
-
-    {message: "Photo erfolgreich gelöscht"}
+ ```javascript
+    [
+        {
+            "id": 4,
+            "photo_link": "/uploads/thumbnail1616497988115flower.png",
+            "challengeId": 22,
+            "userId": 3,
+            "likeCount": "1",
+            "liked": null,
+            "challenge": {
+                "description": "Die grüne Stadt",
+                "photowalkId": 3
+            },
+            "user": {
+                "username": "mitch"
+            }
+        }
+    ]
+ ```
  
-> **Error Code:** : `404`
+> **Error Code:** : `500`
 
 > **Error Response** : 
-
-    {message: "Photo mit id=${id} wurde nicht gefunden!"}
-
+ ```javascript
+    {message: "Fehler beim Auslesen der Photos des Users"}
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
+ 
 # My Friends
 
 ## Alle Freundschaften zum User
@@ -483,55 +513,66 @@ DELETE {url}/api/photos/1
 > **Sample Call** :
 
  ```javascript
-GET {url}/api/friendships
+GET {url}/api/users/friends
   ```
  
 > **Success Code** : `200`
 
 > **Success Response** : 
 
-    [
-       {
-            "id": 1,
-            "accepted": false,
-            "first_move": 2,
-            "user1_id": 1,
-            "user2_id": 2
-        }
-    ]
- 
+ ```javascript
+    {
+        "friends": [
+            {
+                "id": 3,
+                "username": "mitch",
+                "profile_picture": "/profilePics/defaultProfile.png",
+                "friendship": {
+                    "accepted": true,
+                    "first_move": true
+                }
+            }
+        ]
+    }
+```
+
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
+ 
+ 
 ## User mit Username finden
 
 > **Sample Call** :
 
  ```javascript
 //GET {url}/api/users/search/:username
-GET {url}/api/users/search/michelle
+GET {url}/api/users/search/mi
   ```
  
 > **Success Code** : `200`
 
 > **Success Response** : 
 
-    [
-        {
-            "username": "michelle",
-            "profile_picture": "app\\profilePics\\161080472003750-Beautiful-and-Minimalist-Presentation-Backgrounds-02.jpg"
-        }
-    ]
- 
+ ```javascript
+    {
+        "id": 8,
+        "username": "mi",
+        "profile_picture": "/profilePics/defaultProfile.png"
+    }
+  ```
+  
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
+ 
+ 
 ## Freundschaft hinzufügen
 
 > **Sample Call** :
@@ -544,33 +585,38 @@ POST {url}/api/friendships/1
 > **Success Code** : `201`
 
 > **Success Response** : 
-
+ ```javascript
     {
         "message": "Freundschaft erfolgreich erstellt"
     }
-
+ ```
 > **Error Code:** : `400`
 
 > **Error Response** : 
-
+ ```javascript
     {
         message: "Freundschaft existiert bereits!"
     }
-
+ ```
+ 
+  ```javascript
     {
         "message": "Ids müssen unterschiedlich sein!"
     }
-
+ ```
+ 
+  ```javascript
     {
         "message": "Content can not be empty!"
     }
-
+ ```
+ 
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
 ## Freundschaft akzeptieren
 
 > **Sample Call** :
@@ -583,17 +629,17 @@ PUT {url}/api/friendships/1
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {
         "message": "Freundschaft erfolgreich akzeptiert."
     }
- 
+  ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
-
+ ```
 
 ## Freundschaft löschen
 
@@ -607,42 +653,20 @@ DELETE {url}/api/friendships/1
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {
         "message": "Freundschaft wurde erfolgreich gelöscht!"
     }
- 
-> **Error Code:** : `401`
-
-> **Error Response** : 
-
-    {message: "Unauthorized"}
-
-# Einstellungen
-
-## User Daten zum User
-
-> **Sample Call** :
-
- ```javascript
-GET {url}/api/users/info
   ```
- 
-> **Success Code** : `200`
-
-> **Success Response** : 
-
-    {
-        "username": "mike",
-        "email": "mike99@email.de",
-        "profile_picture": "Link zum DefaultBild"
-    }
- 
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Unauthorized"}
+ ```
+ 
+ 
+# Einstellungen
 
 ## Username ändern
 
@@ -658,60 +682,68 @@ PATCH {url}/api/users/updateUsername
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {
         message: "Username erfolgreich erneuert."
     }
- 
+  ```
 > **Error Code:** : `404`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Kein Username gegeben!"}
-
+ ```
 > **Error Code:** : `409`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Username bereits vergeben."}
+ ```
+ > **Error Code:** : `430`
 
+> **Error Response** : 
+ ```javascript
+    {message: "Username hat sich nicht geändert!"}
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Some error occurred while updating."}
-
+ ```
 
 ## Profilbild ändern
 
 > **Sample Call** :
 
  ```javascript
-//PATCH {url}/api/users/updateProfilePicture
+PATCH {url}/api/users/updateProfilePicture
  {
-    "photo_link": "examplefile.png",
-     "userId": "UserToken"
+    "profile_picture": "examplefile.png"
 }
   ```
  
 > **Success Code** : `200`
 
 > **Success Response** : 
-
-    {message: "Profilbild erfolgreich erneuert"}
- 
+ ```javascript
+{
+	"message": "Profilbild erfolgreich erneuert",
+	"path": "/profilePics/small1617109032357IMG_3536.JPG"
+}
+  ```
 > **Error Code:** : `400`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "content cannot be empty!"}
-
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Some error occurred while updating the ProfilePicture"}
-
+ ```
 
 ## Password ändern
 
@@ -728,31 +760,30 @@ PUT {url}/api/users/updatePassword
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {
         message: "Password erfolgreich erneuert."
     }
- 
+  ```
 > **Error Code:** : `400`
 
 > **Error Response** : 
 
-
-    {
-        "message": "Password has to have at least 8 characters"
-    }
-
+ ```javascript
+    {"message": "Password has to have at least 8 characters"}
+ ```
 > **Error Code:** : `401`
 
 > **Error Response** : 
-
-    {message: "Current password is incorrect"}
-
+ ```javascript
+    {"message": "Current password is incorrect"}
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
 
-    {message: "Some error occurred while updating."}
+    {"message": "Some error occurred while updating."}
+
 
 ## User löschen
 
@@ -765,32 +796,34 @@ DELETE {url}/api/users/deleteUser
 > **Success Code** : ``
 
 > **Success Response** : 
-
+ ```javascript
     {
         message: "User erfolgreich gelöscht"
     }
-
+ ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Could not delete User"}
-
-## Alle Photos von User löschen
+ ```
+ 
+ 
+## Alle Photos vom User löschen
 > **Sample Call** :
 
  ```javascript
-//DELETE {url}/api/photos/deleteAllPhotos/
+DELETE {url}/api/photos/deleteUserAllPhotos
   ```
 > **Success Code** : `200`
 
 > **Success Response** : 
-
+ ```javascript
     {message: "Photos erfolgreich gelöscht"}
- 
+  ```
 > **Error Code:** : `500`
 
 > **Error Response** : 
-
+ ```javascript
     {message: "Fehler beim Auslesen der Photos des Users"}
-
+ ```
