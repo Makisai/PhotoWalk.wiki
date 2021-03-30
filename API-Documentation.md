@@ -88,12 +88,13 @@ POST {url}/api/users/login
 
 > **Sucess Response** : 
 
+ ```javascript
 {
-    "username": "michelle99",
-    "email": "michelle99@email.de",
-    "profilePicture": "/profilePics/defaultProfile.png",
-    "token":"xxxx-xxxx-xxxx-xxxx"
+     "username":"michelle99",
+     "email":"michelle99@email.de",
+     "password":"supergeheim"
 }
+  ```
  
 > **Error Code:** : `401`
 
