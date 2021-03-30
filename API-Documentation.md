@@ -3,14 +3,14 @@
   * [Registrierung](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#registrierung)
   * [Login](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#login)
   * [Logout](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#logout)
-* [Start](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#start)
+* [Startseite](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#startseite)
   * [Letzer Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#letzter-photowalk)
+  * [Alle Photos zum Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-photowalk)
 * [Photowalk Overview](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-overview)
   * [Alle Photowalks](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photowalks)
   * [Bearbeitete Photowalks](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#bearbeitete-photowalks) 
 * [Photowalk Detail](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-detail)
   * [Photowalk Detail lesen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photowalk-details-lesen)
-  * [Alle Photos zum Photowalk](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#alle-photos-zum-photowalk)
   * [Photo hochladen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-hochladen)
   * [Photo löschen](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-löschen)
   * [Photo liken](https://github.com/Makisai/PhotoWalk/wiki/API-Documentation#photo-liken)
@@ -161,6 +161,45 @@ GET {url}/api/photowalks/last
  ```javascript
     {message: "Unauthorized"}
   ```
+
+
+## Alle Photos zum Photowalk
+
+> **Sample Call** :
+
+ ```javascript
+//GET {url}/api/photos/photowalk/:PhotowalkId
+GET {url}/api/photos/photowalk/1
+  ```
+ 
+> **Success Code** : `200`
+
+> **Sucess Response** : 
+
+    [
+        {
+            "id": 2,
+            "photo_link": "app\\uploads\\1610808831721wallpaper.jpg",
+            "challengeId": 1,
+            "userId": 1,
+            "likeCount": "0"
+        }
+    ]
+ 
+> **Error Code:** : `500`
+
+> **Error Response** : 
+
+    {message: "Fehler beim Auslesen der Photos zum Photowalk mit id = 1"}
+
+> **Error Code:** : `401`
+
+> **Error Response** : 
+
+    {message: "Unauthorized"}
+
+
+
 # Photowalk Overview
 
 ## Alle Photowalks
@@ -260,40 +299,6 @@ GET {url}/api/photowalks/2
 
     {message: "Unauthorized"}
 
-## Alle Photos zum Photowalk
-
-> **Sample Call** :
-
- ```javascript
-//GET {url}/api/photos/photowalk/:PhotowalkId
-GET {url}/api/photos/photowalk/1
-  ```
- 
-> **Success Code** : `200`
-
-> **Sucess Response** : 
-
-    [
-        {
-            "id": 2,
-            "photo_link": "app\\uploads\\1610808831721wallpaper.jpg",
-            "challengeId": 1,
-            "userId": 1,
-            "likeCount": "0"
-        }
-    ]
- 
-> **Error Code:** : `500`
-
-> **Error Response** : 
-
-    {message: "Fehler beim Auslesen der Photos zum Photowalk mit id = 1"}
-
-> **Error Code:** : `401`
-
-> **Error Response** : 
-
-    {message: "Unauthorized"}
 
 ## Photo hochladen
 
